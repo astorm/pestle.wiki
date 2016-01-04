@@ -1,4 +1,4 @@
-Want to help?  Great!
+Want to help?  Great!  Here's an escalating list of things you can do to be involved. 
 
 Using Pestle
 --------------------------------------------------
