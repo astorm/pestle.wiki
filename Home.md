@@ -27,4 +27,4 @@ Given pestle is an experiment, there's lots of other unspoken guidelines/values 
 1. A bias towards "make it work first, make it right second"
 2. A bias towards "I made it do this" vs. "I'd like it to do this"
 3. Be open to using third party libraries for commands, but core pestle functionality should be a part of the project itself (argument parsing, eventual `readline` support, etc.)
-4. Give everyone room to make mistakes, and do what they want in modules.  Critique is welcome, but only if its kind. 
+4. Give everyone room to make mistakes, and do what they want in modules.  Critique is welcome (and vital) but only if its kind. 
