@@ -19,3 +19,12 @@ More modern versions of PHP (5.6+, 7.0) introduced the `use function` -- but thi
     print time.time();
 
 PHP's evolution towards a class/interface based programming system is probably the right one for widespread adoption and business support, but I've always been curious what it would be like to work with PHP if it had gone the other way.  That's part of what the pest project is about. 
+
+Other Project Guidelines
+--------------------------------------------------
+Given pestle is an experiment, there's lots of other unspoken guidelines/values that are emerging.  These aren't hard and fast rules, and even if they were rules are meant to be broken.  They're more framing devices to help understand why the project's in the state it is, and the direction we're heading.  Discussions on all this are more than welcome.
+
+1. A bias towards "make it work first, make it right second"
+2. A bias towards "I made it do this" vs. "I'd like it to do this"
+3. Be open to using third party libraries for commands, but core pestle functionality should be a part of the project itself (argument parsing, eventual `readline` support, etc.)
+4. Give everyone room to make mistakes, and do what they want in modules.  Critique is welcome, but only if its kind. 
