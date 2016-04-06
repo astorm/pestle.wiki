@@ -4,7 +4,7 @@ Using Pestle
 --------------------------------------------------
 The easiest way to contribute?  Use pestle while working on your Magento 2 projects, and report any bugs or behavior tweaks you'd like.  You can download a copy of pestle using curl
 
-    curl -LO http://alanstorm.com/2016/projects/pestle/pestle.phar
+    curl -LO http://pestle.pulsestorm.net/pestle.phar
     
 and get a list of commands by running
 
