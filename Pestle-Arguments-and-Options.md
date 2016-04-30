@@ -140,7 +140,7 @@ As for the `@argument` value itself
     
 The first bit of text (`argument_name`) is the key you want for your argument.  The next bit of text is the question pestle uses when asking end-users for a missing argument value.  If you include a value inside two brackets (`[]`), pestle will use that value for the default.  
 
-If you're using `@argument` identifiers, pestle will **ignore** any additional options passed in.  Consider the following program 
+If you're using `@argument` identifiers, pestle will **ignore** any additional un-configured arguments passed in.  Consider the following program 
 
     /**
     * Test Command
@@ -162,7 +162,7 @@ and the output from that program
     $ php runner.php testbed first_argument second_argument
     argument_name::first_argument
     
-As you can see, pestle ignore the `second_argument`.  If you want your program to recognize this, you'll need to add a second `@argument`.    
+As you can see, pestle ignores the `second_argument`.  If you want your program to recognize this, you'll need to add a second `@argument`.    
 
     /**
     * Test Command
@@ -177,3 +177,63 @@ Run the program with the above doc block, and should see the following
     $ php runner.php testbed first_argument second_argument
     argument_name::first_argument
     argument_foo::second_argument
+
+Callback Arguments
+--------------------------------------------------
+Pestle features a special callback argument type.  Consider the following program. 
+
+    function exampleOfACallback($arguments, $index)
+    {
+        return 'Value of Argument';
+    }
+
+    /**
+    * Test Command
+    * @command testbed
+    * @argument foobar @callback exampleOfACallback
+    */
+    function pestle_cli($arguments, $options)
+    {
+        output($arguments['foobar']);
+    }
+    
+Here we've configured a argument named `foobar`.  Immediately after the argument's name, we've entered the string `@callback`.  This lets pestle know `foobar` is a callback argument.  Then, the final string, `exampleOfACallback` is **a function local to this program's module**.  Pestle will call the `exampleOfACallback` function to get the value for the `foobar` argument.  
+
+This is a powerful feature, most useful if you want to ask a complex series of questions to determine the value of a single argument in pestle.  You can see an example of this [in the `generate_menu` command](https://github.com/astorm/pestle/blob/master/modules/pulsestorm/magento2/cli/generate/menu/module.php#L162).
+
+    * @argument parent @callback selectParentMenu
+    
+    //...
+    
+    function selectParentMenu($arguments, $index)
+    {
+        if(array_key_exists($index, $arguments))
+        {
+            return $arguments[$index];
+        }
+        
+        $parent     = '';
+        $continue   = input('Is this a new top level menu? (Y/N)','N');
+        if(strToLower($continue) === 'n')
+        {
+            $parent = choseMenuFromTop();
+        }
+        return $parent;
+    }
+    
+Here we have a `@argument` named `parent`, configured as a `@callback`, with the function `selectParentMenu`.  In `selectParentMenu`, you can see we're using the `input` function to ask the user a question, and then take different code paths depending on the answers.     
+
+While this feature is powerful, it does introduce the possibility of creating a command that **requires** user interaction, so use it with caution.  One of pestle's goals is all interactive questions in a command should be passable `@arguments`.  That's why pestle, when it calls the callback, will pass in the entire list of command arguments, as well as the index of the current argument.
+
+    function selectParentMenu($arguments, $index)
+
+This allows you, if you wish, to just return the value a user passed in.  You can see this with the `selectParentMenu` callback above.
+
+    function selectParentMenu($arguments, $index)
+    {
+        if(array_key_exists($index, $arguments))
+        {
+            return $arguments[$index];
+        }
+        //...
+    }
